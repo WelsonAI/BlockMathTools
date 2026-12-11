@@ -1483,38 +1483,49 @@
       .teaching-panel.expanded { max-height: 320px; }
     }
   </style>
+  <link rel="stylesheet" href="math-lab-theme.css" />
+  <link rel="stylesheet" href="block-operations-shell.css" />
 </head>
 
 <body>
   <main class="tool">
-    <section class="top-panel">
-      <div class="lang-switch" aria-label="Language switch">
-        <select class="lang-select" id="languageSelect" aria-label="Language">
+    <header class="top-panel">
+      <div class="math-lab-brand" aria-label="Base Ten Blocks Lab">
+        <img class="math-lab-mark" src="edcloud-app-icon.png" alt="" aria-hidden="true" draggable="false" />
+        <span class="math-lab-brand-copy">
+          <span class="math-lab-brand-title brand-en">Explore Base Ten Blocks!</span>
+          <span class="math-lab-brand-title brand-zh" lang="zh">一起来探索位值积木！</span>
+          <span class="math-lab-brand-title brand-bm" lang="ms">Jom Teroka Blok Nilai Tempat!</span>
+          <small class="math-lab-subtitle subtitle-en">Move blocks and discover place value.</small>
+          <small class="math-lab-subtitle subtitle-zh" lang="zh">自己移动积木，探索数位。</small>
+          <small class="math-lab-subtitle subtitle-bm" lang="ms">Alihkan blok untuk meneroka nilai tempat.</small>
+        </span>
+      </div>
+      <div class="math-lab-header-actions">
+        <button class="math-fullscreen" id="mathFullscreen" type="button"><span aria-hidden="true">⛶</span> <span class="fullscreen-label">Full screen</span></button>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sound On</button>
+        <div class="lang-switch" aria-label="Language switch">
+          <select class="lang-select math-lab-source-select" id="languageSelect" aria-label="Language">
           <option value="en">English</option>
           <option value="zh">中文</option>
           <option value="bm">Bahasa Melayu</option>
-        </select>
+          </select>
+          <button type="button" data-ui-lang="bm" aria-pressed="false">BM</button>
+          <button type="button" data-ui-lang="zh" aria-pressed="false">中文</button>
+          <button type="button" data-ui-lang="en" aria-pressed="true">EN</button>
+        </div>
       </div>
+    </header>
 
-      <div class="display">
-        <div class="number-line hidden" id="numberDisplay">0</div>
-        <div class="word-line hidden" id="wordDisplay"></div>
-      </div>
+    <div class="math-lab-mode-tab" id="mathLabModeTab">Free Blocks</div>
 
-      <div class="answer-controls" aria-label="Answer controls">
-        <button class="answer-btn" id="answerBtn" type="button" aria-label="Answer">Answer</button>
-        <button class="speak-btn" id="speakBtn" type="button" aria-label="Speak">🔊</button>
-        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sound On</button>
-      </div>
-    </section>
+    <div class="math-lab-layout">
 
     <section class="mode-panel" aria-label="Number input">
-      <div class="mode-switch">
+      <div class="mode-switch" hidden>
         <span class="mode-label" id="modeLabel">Mode</span>
         <select class="mode-select" id="modeSelect" aria-label="Mode">
           <option value="free">Free</option>
-          <option value="addition">Addition (+)</option>
-          <option value="subtraction">Subtraction (−)</option>
         </select>
       </div>
 
@@ -1553,19 +1564,32 @@
         </div>
       </div>
 
-      <div class="place-rule-strip" aria-label="Place value exchange rules">
-        <span class="place-rule"><b>10 ×</b><img src="assets/one.png" alt="1"><b>=</b><img src="assets/ten.png" alt="10"></span>
-        <span class="place-rule"><b>10 ×</b><img src="assets/ten.png" alt="10"><b>=</b><img src="assets/hundred.png" alt="100"></span>
-        <span class="place-rule"><b>10 ×</b><img src="assets/hundred.png" alt="100"><b>=</b><img src="assets/thousand.png" alt="1000"></span>
-      </div>
-
       <div class="question-line hidden" id="questionLine">Question: 0 + 0</div>
       <div class="input-error hidden" id="inputError" role="alert"></div>
       <div class="teaching-panel hidden" id="teachingPanel"></div>
     </section>
 
     <section class="main-area">
+      <div class="lab-heading">
+        <div><span class="lab-eyebrow" data-lab-copy="eyebrow">动手试试！</span><h2 data-lab-copy="title">位值积木探索室</h2></div>
+        <span class="lab-badge" data-lab-copy="badge">自由数字</span>
+      </div>
+      <div class="lab-hero">
+      <div class="math-lab-visual-head">
+        <span class="math-lab-visual-heading" id="mathLabVisualHeading">Move blocks to build a number.</span>
+        <div class="answer-controls" aria-label="Answer controls">
+          <button class="answer-btn" id="answerBtn" type="button" aria-label="Answer">Answer</button>
+          <button class="speak-btn" id="speakBtn" type="button" aria-label="Speak">🔊</button>
+        </div>
+      </div>
+      <div class="display">
+        <div class="number-line hidden" id="numberDisplay">0</div>
+        <div class="word-line hidden" id="wordDisplay"></div>
+      </div>
+      </div>
+      <div class="lab-panel">
       <section class="tray">
+        <div class="math-lab-tray-title" id="mathLabTrayTitle">Choose a block</div>
         <div class="source-card" data-type="thousand" data-value="1000" role="button" tabindex="0" aria-label="Add 1000 block">
           <img class="source-img" src="assets/thousand.png" onerror="this.src='assets/thousand.svg'" alt="1000 block" />
           <span>1000</span>
@@ -1588,6 +1612,11 @@
       </section>
 
       <section class="workspace" id="workspace">
+        <div class="lab-zoom" role="group" aria-label="Zoom">
+          <button class="lab-zoom-out" type="button" aria-label="Zoom out">−</button>
+          <output class="lab-zoom-value" aria-live="polite">100%</output>
+          <button class="lab-zoom-in" type="button" aria-label="Zoom in">+</button>
+        </div>
         <div class="exchange-coach hidden" id="exchangeCoach" aria-live="polite">
           <div class="coach-badge" id="coachBadge">Step</div>
           <div class="coach-text" id="coachText"></div>
@@ -1643,7 +1672,14 @@
 
         <div class="hint" id="hint">Drag blocks here</div>
       </section>
+      </div>
     </section>
+    </div>
+    <div class="place-rule-strip" aria-label="Place value exchange rules">
+      <span class="place-rule"><b>10 ×</b><img src="assets/one.png" alt="1"><b>=</b><img src="assets/ten.png" alt="10"></span>
+      <span class="place-rule"><b>10 ×</b><img src="assets/ten.png" alt="10"><b>=</b><img src="assets/hundred.png" alt="100"></span>
+      <span class="place-rule"><b>10 ×</b><img src="assets/hundred.png" alt="100"><b>=</b><img src="assets/thousand.png" alt="1000"></span>
+    </div>
   </main>
 
   <div class="formula-modal hidden" id="formulaModal" aria-hidden="true">
@@ -2019,6 +2055,7 @@
       ten: { pc: [140, 38], mobile: [112, 32] },
       one: { pc: [58, 58], mobile: [50, 50] }
     };
+    const baseBlockOriginalSize = JSON.parse(JSON.stringify(blockOriginalSize));
 
     languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
     modeSelect.addEventListener("change", () => setMode(modeSelect.value));
@@ -2102,8 +2139,6 @@
       const text = inputTextData[currentLang];
       modeLabel.textContent = text.mode;
       modeSelect.options[0].textContent = text.free;
-      modeSelect.options[1].textContent = text.addition;
-      modeSelect.options[2].textContent = text.subtraction;
       operationSymbol.textContent = getOperationSymbol();
       freeNumberLabel.textContent = text.number;
       addFirstLabel.textContent = text.number1;
@@ -3688,15 +3723,9 @@
     }
 
     function setGhostSize(ghost, type) {
-      const small = window.matchMedia("(max-width: 700px)").matches;
-      const size = {
-        thousand: small ? ["140px", "140px"] : ["172px", "172px"],
-        hundred: small ? ["125px", "125px"] : ["153px", "153px"],
-        ten: small ? ["112px", "32px"] : ["140px", "38px"],
-        one: small ? ["50px", "50px"] : ["58px", "58px"]
-      }[type];
-      ghost.style.width = size[0];
-      ghost.style.height = size[1];
+      const [width, height] = getOriginalBlockSize(type);
+      ghost.style.width = width + "px";
+      ghost.style.height = height + "px";
     }
 
     function onSourcePointerMove(e) {
@@ -4890,6 +4919,14 @@
     }
 
     let resizeReflowTimer = null;
+    window.setLabBlockZoom = factor => {
+      for (const [type, sizes] of Object.entries(baseBlockOriginalSize)) {
+        blockOriginalSize[type].pc = sizes.pc.map(value => Math.round(value * factor));
+        blockOriginalSize[type].mobile = sizes.mobile.map(value => Math.round(value * factor));
+      }
+      placedBlocks.forEach(setBlockOriginalSize);
+      updateWorkspaceLayout();
+    };
     window.addEventListener("resize", () => {
       clearTimeout(resizeReflowTimer);
       resizeReflowTimer = setTimeout(updateWorkspaceLayout, 80);
@@ -4902,5 +4939,6 @@
     updateFormulaView();
     setLanguage("en");
   </script>
+  <script src="math-lab-shell.js"></script>
 </body>
 </html>
